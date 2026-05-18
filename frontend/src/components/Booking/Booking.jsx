@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react'
+import React, { useState, useContext, useEffect } from 'react'
 import './booking.css'
 import { Form, FormGroup, ListGroup, ListGroupItem, Button } from 'reactstrap'
 
@@ -7,7 +7,7 @@ import { AuthContext } from '../../context/AuthContext'
 import { BASE_URL } from '../../utils/config'
 
 const Booking = ({ tour, avgRating }) => {
-   const { price, reviews, title } = tour
+   const { price, reviews, title, _id, photo } = tour
    const navigate = useNavigate()
 
    const { user } = useContext(AuthContext)
@@ -15,12 +15,25 @@ const Booking = ({ tour, avgRating }) => {
    const [booking, setBooking] = useState({
       userId: user && user._id,
       userEmail: user && user.email,
+      tourId: _id,
       tourName: title,
+      photo: photo,
       fullName: '',
       phone: '',
       guestSize: 1,
       bookAt: ''
    })
+
+   useEffect(() => {
+      setBooking(prev => ({
+         ...prev,
+         userId: user && user._id,
+         userEmail: user && user.email,
+         tourId: _id,
+         tourName: title,
+         photo: photo
+      }))
+   }, [tour, user])
 
    const handleChange = e => {
       setBooking(prev => ({ ...prev, [e.target.id]: e.target.value }))

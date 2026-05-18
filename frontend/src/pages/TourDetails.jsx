@@ -79,18 +79,18 @@ const TourDetails = () => {
                            <h2>{title}</h2>
                            <div className="d-flex align-items-center gap-5">
                               <span className="tour__rating d-flex align-items-center gap-1">
-                                 <i class='ri-star-fill' style={{ 'color': 'var(--secondary-color)' }}></i> {avgRating === 0 ? null : avgRating}
+                                 <i className='ri-star-fill' style={{ 'color': 'var(--secondary-color)' }}></i> {avgRating === 0 ? null : avgRating}
                                  {avgRating === 0 ? ('Not rated') : (<span>({reviews?.length})</span>)}
                               </span>
 
-                              <span><i class='ri-map-pin-fill'></i> {address}</span>
+                              <span><i className='ri-map-pin-fill'></i> {address}</span>
                            </div>
 
                            <div className="tour__extra-details">
-                              <span><i class='ri-map-pin-2-line'></i> {city}</span>
-                              <span><i class='ri-money-dollar-circle-line'></i> {price}/ per person</span>
-                              <span><i class='ri-map-pin-time-line'></i> {distance} k/m</span>
-                              <span><i class='ri-group-line'></i> {maxGroupSize} people</span>
+                              <span><i className='ri-map-pin-2-line'></i> {city}</span>
+                              <span><i className='ri-money-dollar-circle-line'></i> {price}/ per person</span>
+                              <span><i className='ri-map-pin-time-line'></i> {distance} k/m</span>
+                              <span><i className='ri-group-line'></i> {maxGroupSize} people</span>
                            </div>
                            <h5>Description</h5>
                            <p>{desc}</p>
@@ -131,7 +131,7 @@ const TourDetails = () => {
                                              </div>
 
                                              <span className='d-flex align-items-center'>
-                                                {review.rating}<i class='ri-star-s-fill'></i>
+                                                {review.rating}<i className='ri-star-s-fill'></i>
                                              </span>
                                           </div>
 

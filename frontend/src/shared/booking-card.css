@@ -1,0 +1,104 @@
+.booking__card {
+   margin-bottom: 20px;
+}
+
+.booking__card .card {
+   border: none !important;
+   box-shadow: rgba(0, 0, 0, 0.2) 0px 18px 50px -10px;
+}
+
+.booking__img {
+   position: relative;
+}
+
+.booking__img img {
+   width: 100%;
+   border-radius: 5px 5px 0 0;
+}
+
+.booking__card .card__top span i {
+   color: var(--secondary-color);
+}
+
+.booking__tour {
+   color: var(--heading-color);
+   font-weight: 500;
+   font-size: 1rem;
+}
+
+.booking__tour i {
+   font-size: 1rem;
+}
+
+.booking__name {
+   margin-top: 1rem;
+   font-size: 1rem;
+   color: var(--heading-color);
+   font-weight: 600;
+}
+
+.booking__info {
+   margin-top: 1rem;
+}
+
+.info__item {
+   margin: 0.5rem 0;
+   color: var(--text-color);
+   font-size: 0.95rem;
+}
+
+.info__item i {
+   color: var(--secondary-color);
+   font-size: 1rem;
+}
+
+.booking__dates {
+   display: flex;
+   flex-direction: column;
+   gap: 0.8rem;
+}
+
+.date__item {
+   display: flex;
+   gap: 0.5rem;
+}
+
+.date__label {
+   color: var(--text-color);
+   font-weight: 500;
+   font-size: 0.9rem;
+}
+
+.date__value {
+   color: var(--secondary-color);
+   font-weight: 600;
+   font-size: 0.9rem;
+}
+
+/* =============== RESPONSIVE ================ */
+@media only screen and (max-width: 768px) {
+   .booking__card {
+      margin-bottom: 15px;
+   }
+
+   .booking__name {
+      font-size: 0.95rem;
+   }
+
+   .booking__tour {
+      font-size: 0.9rem;
+   }
+
+   .info__item {
+      font-size: 0.85rem;
+   }
+
+   .date__item {
+      flex-wrap: wrap;
+   }
+
+   .date__label,
+   .date__value {
+      font-size: 0.8rem;
+   }
+}

@@ -8,6 +8,7 @@ import userRoute from './routes/users.js'
 import authRoute from './routes/auth.js'
 import reviewRoute from './routes/reviews.js'
 import bookingRoute from './routes/bookings.js'
+import { seedDB } from "./seed.js";
 
 dotenv.config()
 const app = express()
@@ -25,9 +26,10 @@ const connect = async() => {
          useUnifiedTopology: true
       })
 
-      console.log('MongoDB connected')
+      console.log('✅ MongoDB connected successfully')
    } catch (error) {
-      console.log('MongoDB connected failed')
+      console.error('❌ MongoDB connection failed:', error.message)
+      throw error
    }
 }
 
@@ -40,7 +42,17 @@ app.use("/api/v1/users", userRoute)
 app.use("/api/v1/review", reviewRoute)
 app.use("/api/v1/booking", bookingRoute)
 
-app.listen(port, () => {
-   connect()
-   console.log('server listening on port', port)
-})
+const startServer = async () => {
+   try {
+      await connect()
+      await seedDB()
+      app.listen(port, () => {
+         console.log('server listening on port', port)
+      })
+   } catch (error) {
+      console.error('Failed to start server:', error)
+      process.exit(1)
+   }
+}
+
+startServer()

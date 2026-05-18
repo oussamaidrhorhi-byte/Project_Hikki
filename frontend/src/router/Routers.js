@@ -7,6 +7,7 @@ import Register from './../pages/Register'
 import SearchResultList from './../pages/SearchResultList'
 import TourDetails from './../pages/TourDetails'
 import Tours from './../pages/Tours'
+import MyBookings from './../pages/MyBookings'
 
 const Routers = () => {
    return (
@@ -19,6 +20,7 @@ const Routers = () => {
          <Route path='/register' element={<Register/>} />
          <Route path='/thank-you' element={<ThankYou/>} />
          <Route path='/tours/search' element={<SearchResultList/>} />
+         <Route path='/my-bookings' element={<MyBookings/>} />
       </Routes>
    )
 }

@@ -1,10 +1,11 @@
 import express from 'express'
-import { createBooking, getAllBooking, getBooking } from '../Controllers/bookingController.js'
+import { createBooking, getAllBooking, getBooking, getBookingByUserId } from '../Controllers/bookingController.js'
 import { verifyAdmin, verifyUser } from '../utils/verifyToken.js'
 
 const router = express.Router()
 
 router.post('/', verifyUser, createBooking)
+router.get('/user/:userId', verifyUser, getBookingByUserId)
 router.get('/:id', verifyUser, getBooking)
 router.get('/', verifyAdmin, getAllBooking)
 

@@ -66,6 +66,7 @@ export const getAllTour = async (req, res) => {
 
       res.status(200).json({ success: true, count: tours.length, message: 'Successfully', data: tours })
    } catch (error) {
+      console.log(error)
       res.status(404).json({ success: false, message: 'Not Found' })
    }
 }

@@ -14,16 +14,16 @@ router.put('/:id', verifyAdmin, updateTour)
 //Delete tour 
 router.delete('/:id', verifyAdmin, deleteTour)
 
-//Get single tour 
-router.get('/:id', getSingleTour)
-
 //Get all tour 
 router.get('/', getAllTour)
 
-//Get tour by search
+//Get tour by search  ← MUST be before /:id
 router.get("/search/getTourBySearch", getTourBySearch)
 router.get("/search/getFeaturedTour", getFeaturedTour)
 router.get("/search/getTourCount", getTourCount)
+
+//Get single tour  ← MUST be last (wildcard)
+router.get('/:id', getSingleTour)
 
 
 

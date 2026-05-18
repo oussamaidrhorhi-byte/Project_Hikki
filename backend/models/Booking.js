@@ -3,12 +3,23 @@ import mongoose from "mongoose";
 const bookingSchema = new mongoose.Schema(
    {
       userId: {
-         type: String
+         type: String,
+         required: true,
       },
       userEmail: {
-         type: String
+         type: String,
+         required: true,
+      },
+      tourId: {
+         type: mongoose.Schema.Types.ObjectId,
+         ref: 'Tour',
+         required: true,
       },
       tourName: {
+         type: String,
+         required: true,
+      },
+      photo: {
          type: String,
          required: true,
       },
